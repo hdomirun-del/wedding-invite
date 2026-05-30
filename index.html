@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="format-detection" content="telephone=no">
+    <title>Приглашение на свадьбу Сергея и Зарины</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-milk: #FBFBFA;
+            --bg-olive-light: #E8EBE0;
+            --text-khaki-dark: #3F4B3B;
+            --accent-olive: #708266;
+            --accent-khaki: #556B2F;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            background-color: var(--bg-milk);
+            color: var(--text-khaki-dark);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+            -webkit-text-size-adjust: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        section {
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            position: relative;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* 1. Главный экран */
+        .hero {
+            min-height: 100vh; 
+            min-height: -webkit-fill-available; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-milk);
+            position: relative;
+            overflow: hidden;
+            padding: 40px 20px;
+        }
+
+        .hero-decor {
+            position: absolute;
+            width: 18vw; 
+            max-width: 280px;
+            min-width: 120px;
+            height: auto;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        .hero-decor-left {
+            left: 2%;
+            top: 15%;
+            transform: rotate(-10deg);
+            animation: floatLeft 6s ease-in-out infinite alternate, fadeInHero 2s ease-out forwards;
+        }
+
+        .hero-decor-right {
+            right: 2%;
+            bottom: 15%;
+            transform: scaleX(-1) rotate(-15deg);
+            animation: floatRight 6s ease-in-out infinite alternate, fadeInHero 2s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeInHero {
+            to { opacity: 0.85; }
+        }
+
+        @keyframes floatLeft {
+            0% { transform: translateY(0) rotate(-10deg); }
+            100% { transform: translateY(-15px) rotate(-5deg); }
+        }
+
+        @keyframes floatRight {
+            0% { transform: scaleX(-1) translateY(0) rotate(-15deg); }
+            100% { transform: scaleX(-1) translateY(-15px) rotate(-10deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .hero-date {
+            font-size: 1.3rem;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            color: var(--accent-olive);
+        }
+
+        .hero-avatar-wrapper {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 25px auto;
+            border-radius: 10%;
+            overflow: hidden;
+            border: 3px solid white;
+            box-shadow: 0 8px 25px rgba(112, 130, 102, 0.2);
+        }
+
+        .hero-avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-subtitle {
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
+        /* Таймер */
+        .timer {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .timer-item {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(112, 130, 102, 0.1);
+            min-width: 80px;
+        }
+
+        .timer-val {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--accent-khaki);
+            display: block;
+        }
+
+        .timer-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #8c9282;
+        }
+
+        /* 2. Блок Приглашение */
+        .invitation {
+            background-color: var(--bg-olive-light);
+        }
+
+        .invitation h2, .details h2, .rsvp h2, .program h2, .location h2, .dresscode h2 {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+
+        .invitation p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .rings-img {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            margin: 0 auto 20px auto;
+        }
+
+        /* 3. Таймлайн (Программа) */
+        .timeline {
+            position: relative;
+            margin: 50px auto 0;
+            padding: 0;
+            list-style: none;
+            width: 100%;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            background: var(--accent-olive);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 50%;
+            padding: 0 40px;
+            box-sizing: border-box;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            width: 12px;
+            height: 12px;
+            background: var(--bg-milk);
+            border: 2px solid var(--accent-khaki);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd)::after {
+            right: -6px;
+        }
+
+        .timeline-item:nth-child(even)::after {
+            left: -6px;
+        }
+
+        .time {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--accent-khaki);
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+
+        .timeline-item h4 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        /* 4. Дресс-код */
+        .dresscode {
+            background-color: var(--bg-olive-light);
+        }
+
+        .palette {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .color-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        @media (hover: hover) {
+            .color-circle:hover {
+                transform: scale(1.1);
+            }
+        }
+
+        /* 5. Детали */
+        .details-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 40px;
+            max-width: 600px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .details-card {
+            width: 100%;
+            background: white;
+            padding: 35px 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .details-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--accent-olive);
+        }
+
+        .host-avatar-wrapper {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 15px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--bg-olive-light);
+            box-shadow: 0 6px 15px rgba(112, 130, 102, 0.15);
+        }
+
+        .host-avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+        }
+
+        /* 6. RSVP Форма */
+        form {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(112, 130, 102, 0.08);
+            text-align: left;
+            width: 100%;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D1D5DB;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 16px; 
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--accent-olive);
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .other-beverage-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 5px;
+            width: 100%;
+        }
+
+        #other-text {
+            font-size: 16px;
+            padding: 12px;
+        }
+
+        #other-text:disabled {
+            background-color: #F3F4F6;
+            border-color: #E5E7EB;
+            opacity: 0.6;
+        }
+
+        .radio-label, .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 400;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        input[type="checkbox"], input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-olive);
+            flex-shrink: 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-khaki);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            font-family: inherit;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+            -webkit-appearance: none;
+        }
+
+        @media (hover: hover) {
+            button:hover {
+                background-color: var(--text-khaki-dark);
+            }
+        }
+
+        /* 7. Карточка локации */
+        .location-card {
+            background: white; 
+            padding: 40px 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 30px rgba(112, 130, 102, 0.08); 
+            max-width: 550px; 
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .location-btn {
+            display: inline-block; 
+            padding: 15px 30px; 
+            background-color: var(--accent-olive); 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 6px; 
+            font-weight: 500; 
+            font-size: 0.95rem;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(112, 130, 102, 0.2);
+            margin-top: 10px;
+        }
+
+        @media (hover: hover) {
+            .location-btn:hover {
+                background-color: var(--accent-khaki);
+                transform: translateY(-2px);
+            }
+        }
+
+        /* 8. Календарь */
+        .calendar-month {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.6rem;
+            color: var(--text-khaki-dark);
+            margin-bottom: 25px;
+        }
+
+        .calendar-week {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            max-width: 400px;
+            margin: 0 auto;
+            row-gap: 15px;
+            column-gap: 10px;
+            align-items: center;
+            justify-items: center;
+        }
+
+        .calendar-day-header {
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #8c9282;
+            letter-spacing: 1px;
+        }
+
+        .calendar-date {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            color: var(--text-khaki-dark);
+            position: relative;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        .prev-month {
+            color: #C1C5BB; 
+        }
+
+        .calendar-date.wedding-day {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .date-number {
+            position: relative;
+            z-index: 3;
+            top: -1px;
+        }
+
+        .heart-icon {
+            position: absolute;
+            width: 46px;
+            height: 46px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            fill: var(--accent-olive);
+            z-index: 2;
+            animation: pulseHeart 2.5s ease-in-out infinite;
+        }
+
+        @keyframes pulseHeart {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.06); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        /* МЕДИА-ЗАПРОСЫ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ */
+        @media (max-width: 1024px) {
+            .hero-decor {
+                display: none !important; /* Прячем ветки на экранах смартфонов и планшетов */
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 50px 15px;
+            }
+            .invitation h2, .details h2, .rsvp h2, .program h2, .location h2, .dresscode h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                min-height: 90vh;
+                padding: 40px 10px;
+            }
+            .hero-content h1 { 
+                font-size: 2.4rem; 
+            }
+            .hero-avatar-wrapper {
+                width: 220px;
+                height: 220px;
+            }
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+
+            /* Стилизация таймлайна под мобилки (в одну линию) */
+            .timeline::before { 
+                left: 16px; 
+            }
+            .timeline-item { 
+                width: 100%; 
+                text-align: left !important; 
+                padding-left: 45px; 
+                padding-right: 0; 
+                margin-bottom: 35px;
+            }
+            .timeline-item::after { 
+                left: 10px !important; 
+                top: 10px;
+            }
+            
+            .color-circle {
+                width: 58px;
+                height: 58px;
+            }
+
+            form {
+                padding: 30px 20px;
+            }
+
+            .calendar-week {
+                max-width: 100%;
+                column-gap: 2px;
+            }
+            .calendar-date {
+                font-size: 0.95rem;
+                width: 36px;
+                height: 36px;
+            }
+            .heart-icon {
+                width: 36px;
+                height: 36px;
+            }
+            .location-card {
+                padding: 30px 20px;
+            }
+            .location-btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .hero-content h1 { 
+                font-size: 2rem; 
+            }
+            .hero-avatar-wrapper {
+                width: 190px;
+                height: 190px;
+            }
+            .timer-item {
+                min-width: 65px;
+                padding: 6px 2px;
+            }
+            .timer-val {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+   <section class="hero">
+        <!-- Ветки отображаются на ПК, на мобильных скрываются с помощью media-queries -->
+        <img src="evkalipt.png" class="hero-decor hero-decor-left" alt="Эвкалипт слева">
+
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1200">
+            <h1>Сергей & Зарина</h1>
+            <div class="hero-date">05.09.2026</div>
+            
+            <div class="hero-avatar-wrapper">
+                <img src="zarser.png" class="hero-avatar" alt="Сергей и Зарина">
+            </div>
+
+            <div class="hero-subtitle">Мы станем семьёй!</div>
+
+            <div class="timer">
+                <div class="timer-item"><span class="timer-val" id="days">00</span><span class="timer-label">Дней</span></div>
+                <div class="timer-item"><span class="timer-val" id="hours">00</span><span class="timer-label">Часов</span></div>
+                <div class="timer-item"><span class="timer-val" id="minutes">00</span><span class="timer-label">Мин</span></div>
+            </div>
+        </div>
+
+        <img src="evkalipt.png" class="hero-decor hero-decor-right" alt="Эвкалипт справа">
+    </section>
+
+    <section class="invitation">
+        <div class="container" data-aos="fade-up">
+            <h2 style="margin-bottom: 10px;">Дорогие родные и близкие!</h2>
+            
+            <img src="rings.png" class="rings-img" alt="Свадебные кольца" style="margin-top: 0; margin-bottom: 10px;">
+            
+            <p>В нашей жизни случается самое важное и счастливое событие — наша свадьба. Мы с огромным удовольствием приглашаем вас разделить с нами этот особенный день, наполненный теплом, улыбками и любовью. С нетерпением ждем Вас, чтобы вместе создать воспоминания, которые останутся с нами навсегда!</p>
+        </div>
+    </section>
+
+    <section class="wedding-calendar">
+        <div class="container" data-aos="fade-up">
+            <h3 class="calendar-month">Сентябрь 2026</h3>
+            
+            <div class="calendar-week">
+                <div class="calendar-day-header">Пн</div>
+                <div class="calendar-day-header">Вт</div>
+                <div class="calendar-day-header">Ср</div>
+                <div class="calendar-day-header">Чт</div>
+                <div class="calendar-day-header">Пт</div>
+                <div class="calendar-day-header">Сб</div>
+                <div class="calendar-day-header">Вс</div>
+
+                <div class="calendar-date prev-month">31</div>
+                <div class="calendar-date">1</div>
+                <div class="calendar-date">2</div>
+                <div class="calendar-date">3</div>
+                <div class="calendar-date">4</div>
+                
+                <div class="calendar-date wedding-day" title="День нашей свадьбы!">
+                    <span class="date-number">5</span>
+                    <svg class="heart-icon" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 28.5S2 16.5 2 9.5A7.5 7.5 0 0 1 9.5 2a7.35 7.35 0 0 1 6.5 4 7.35 7.35 0 0 1 6.5-4A7.5 7.5 0 0 1 30 9.5c0 7-14 19-14 19z"/>
+                    </svg>
+                </div>
+                
+                <div class="calendar-date">6</div>
+            </div>
+         </div>
+    </section>
+
+    <section class="program">
+        <div class="container">
+            <h2 data-aos="fade-up">Программа дня</h2>
+            <ul class="timeline">
+                <li class="timeline-item" data-aos="fade-up">
+                    <div class="time">15:00</div>
+                    <h4>Торжественная церемония</h4>
+                    <p>Ресторан «Орион»</p>
+                </li>
+                <li class="timeline-item" data-aos="fade-up">
+                    <div class="time">16:00</div>
+                    <h4>Начало свадебного вечера</h4>
+                    <p>Ресторан «Орион»</p>
+                </li>
+                <li class="timeline-item" data-aos="fade-up">
+                    <div class="time">00:00</div>
+                    <h4>Финал вечера</h4>
+                    <p>Завершение праздничной программы</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+	
+    <section class="location">
+        <div class="container" data-aos="fade-up">
+            <h2>Место проведения</h2>
+            
+            <div class="location-card">
+                <p style="font-size: 1.3rem; font-weight: 500; margin-bottom: 8px; color: var(--text-khaki-dark);">Ресторан «Орион»</p>
+                <p style="color: #6B7280; font-size: 1rem; margin-bottom: 25px; line-height: 1.5;">г. Петропавловск,<br>ул. Жамбыла Жабаева, 231/1</p>
+                
+                <a href="https://2gis.kz/petropavlovsk/search/%D0%9E%D1%80%D0%B8%D0%BE%D0%BD%20%D1%80%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%20%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%BF%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D1%81%D0%BA/firm/70000001038382727/69.153105%2C54.893298" 
+                   target="_blank" 
+                   rel="noopener"
+                   class="location-btn">
+                    Открыть в 2ГИС / Маршрут
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="dresscode">
+        <div class="container" data-aos="fade-up">
+            <h2>Дресс-код</h2>
+            <p>Нам будет очень приятно, если вы поддержите атмосферу нашего праздника и выберете наряды в палитре торжества:</p>
+            <div class="palette">
+                <div class="color-circle" style="background-color: #0A0A0A;" title="Чёрный"></div>
+                <div class="color-circle" style="background-color: #534336;" title="Тёмно-коричневый"></div>
+                <div class="color-circle" style="background-color: #867364;" title="Светло-коричневый"></div>
+                <div class="color-circle" style="background-color: #E3D3C4;" title="Бежевый пастельный"></div>
+                <div class="color-circle" style="background-color: #D5C8B7;" title="Кофейно-молочный"></div>
+                <div class="color-circle" style="background-color: #606F59;" title="Хаки"></div>
+                <div class="color-circle" style="background-color: #A3B19B;" title="Шалфей"></div>
+                <div class="color-circle" style="background-color: #D6DBC8;" title="Оливковый"></div>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <img src="love.png" alt="Декор дресс-кода" style="max-width: 280px; width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 8px;">
+            </div>
+        </div>
+    </section>
+
+    <section class="details">
+        <div class="container" data-aos="fade-up">
+            <h2>Важные детали</h2>
+            <div class="details-grid">
+                <div class="details-card">
+                    <h3>О подарках</h3>
+                    <p>Главный наш подарок — это ваше присутствие. Но если вы захотите сделать ценный вклад в развитие нашей семьи, мы будем благодарны за пожелания в конвертах.</p>
+                </div>
+                
+                <div class="details-card">
+                    <h3>Ведущий</h3>
+                    <div class="host-avatar-wrapper">
+                        <img src="artem.png" class="host-avatar" alt="Фото ведущего">
+                    </div>
+                    <p>Здесь будет имя ведущего, телефон и обращение к гостям</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="rsvp">
+        <div class="container" data-aos="fade-up">
+            <h2>Анкета гостя</h2>
+            <p style="margin-bottom: 25px;">Пожалуйста, ответьте на вопросы анкеты, чтобы мы лучше подготовились к празднику.</p>
+            
+            <form action="https://formspree.io/f/mwvzqpqv" method="POST">
+                <div class="form-group">
+                    <label for="name">Ваше Имя и Фамилия (одна анкета на семью/пару)</label>
+                    <input type="text" id="name" name="Имя" placeholder="Напишите каждого гостя через запятую" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Планируете ли вы присутствовать?</label>
+                    <div class="radio-group">
+                        <label class="radio-label"><input type="radio" name="Присутствие" value="Да, с удовольствием" checked> Да, с удовольствием приду</label>
+                        <label class="radio-label"><input type="radio" name="Присутствие" value="Приду с парой"> Приду с парой</label>
+                        <label class="radio-label"><input type="radio" name="Присутствие" value="Не смогу"> К сожалению, не смогу</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Что вы предпочитаете из напитков?</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"><input type="checkbox" name="Напитки[]" value="Красное вино"> Красное вино</label>
+                        <label class="checkbox-label"><input type="checkbox" name="Напитки[]" value="Белое вино"> Белое вино</label>
+                        <label class="checkbox-label"><input type="checkbox" name="Напитки[]" value="Крепкий алкоголь"> Крепкий алкоголь</label>
+                        <label class="checkbox-label"><input type="checkbox" name="Напитки[]" value="Безалкогольные"> Только безалкогольные</label>
+                        <div class="other-beverage-wrapper">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="other-checkbox" name="Напитки[]" value="Другое"> Свой вариант:
+                            </label>
+                            <input type="text" id="other-text" name="Свой вариант напитка" placeholder="Например: Мартини, сок..." disabled>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit">Отправить ответ</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // AOS инициализируется плавно: на смартфонах (<768px) ресурсоемкая анимация отключается, на ПК работает отлично
+        AOS.init({ 
+            once: true,
+            disable: window.innerWidth < 768
+        });
+
+        const targetDate = new Date('September 5, 2026 15:00:00').getTime();
+
+        const otherCheckbox = document.getElementById('other-checkbox');
+        const otherTextInput = document.getElementById('other-text');
+
+        otherCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                otherTextInput.disabled = false;
+                otherTextInput.focus();
+                otherTextInput.required = true;
+            } else {
+                otherTextInput.disabled = true;
+                otherTextInput.required = false;
+                otherTextInput.value = '';
+            }
+        });
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference < 0) {
+                document.getElementById('days').innerText = "00";
+                document.getElementById('hours').innerText = "00";
+                document.getElementById('minutes').innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById('days').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>
